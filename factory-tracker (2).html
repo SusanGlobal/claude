@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factory Project Management System - Starlink Global Group</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #6c757d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Dashboard Alerts */
+        .alert-section {
+            margin-bottom: 30px;
+        }
+
+        .alert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .alert-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .alert-card.overdue {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .alert-card.warning {
+            border-left-color: #ffc107;
+            background: #fffbf0;
+        }
+
+        .alert-card.info {
+            border-left-color: #17a2b8;
+            background: #f0f9ff;
+        }
+
+        .alert-card h3 {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .alert-card.overdue h3 {
+            color: #dc3545;
+        }
+
+        .alert-card.warning h3 {
+            color: #ffc107;
+        }
+
+        .alert-card p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #495057;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Image Upload */
+        .image-upload-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .image-upload-group {
+            margin-bottom: 15px;
+        }
+
+        .image-upload-group h4 {
+            margin-bottom: 10px;
+            color: #495057;
+        }
+
+        .image-preview {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .image-preview img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #dee2e6;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .project-card.overdue {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .project-card.warning {
+            border-color: #ffc107;
+            background: #fffbf0;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .project-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            color: #6c757d;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .meta-value {
+            font-size: 14px;
+            color: #212529;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-overdue {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .project-actions button {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #dee2e6;
+        }
+
+        .stat-card h3 {
+            font-size: 16px;
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            color: #212529;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #6c757d;
+            line-height: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .tab-content {
+                padding: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tab {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .project-actions {
+                flex-direction: column;
+            }
+
+            .project-actions button {
+                width: 100%;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏭 Factory Project Management System</h1>
+            <p>Starlink Global Group - Track Ceramics, Plush & Resin Projects</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+            <button class="nav-tab" onclick="switchTab('projects')">📋 All Projects</button>
+            <button class="nav-tab" onclick="switchTab('add-project')">➕ Add Project</button>
+            <button class="nav-tab" onclick="switchTab('samples')">📦 Incoming Samples</button>
+            <button class="nav-tab" onclick="switchTab('outgoing')">📤 Outgoing Samples</button>
+            <button class="nav-tab" onclick="switchTab('factories')">🏭 Factory Performance</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="alert-grid">
+                <div class="alert-card overdue">
+                    <h3 id="overdue-count">0</h3>
+                    <p>Overdue Projects</p>
+                </div>
+                <div class="alert-card warning">
+                    <h3 id="due-soon-count">0</h3>
+                    <p>Due in Next 7 Days</p>
+                </div>
+                <div class="alert-card info">
+                    <h3 id="active-count">0</h3>
+                    <p>Active Projects</p>
+                </div>
+                <div class="alert-card">
+                    <h3 id="samples-count">0</h3>
+                    <p>Samples In Progress</p>
+                </div>
+            </div>
+
+            <div class="alert-section">
+                <h2 style="margin-bottom: 15px; color: #dc3545;">🚨 Overdue Projects - Follow Up Now!</h2>
+                <div id="overdue-projects" class="projects-grid"></div>
+            </div>
+
+            <div class="alert-section">
+                <h2 style="margin-bottom: 15px; color: #ffc107;">⚠️ Due in Next 7 Days</h2>
+                <div id="upcoming-projects" class="projects-grid"></div>
+            </div>
+
+            <div class="alert-section">
+                <h2 style="margin-bottom: 15px; color: #17a2b8;">📦 Recent Updates</h2>
+                <div id="recent-updates" class="projects-grid"></div>
+            </div>
+        </div>
+
+        <!-- All Projects Tab -->
+        <div id="projects" class="tab-content">
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Filter by Factory:</label>
+                    <select id="filter-factory" onchange="filterProjects()">
+                        <option value="">All Factories</option>
+                        <option value="Seven Seas">Seven Seas</option>
+                        <option value="Star Craft">Star Craft</option>
+                        <option value="Plus Wealth">Plus Wealth</option>
+                        <option value="Xiamen Adventure">Xiamen Adventure</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Filter by Product Type:</label>
+                    <select id="filter-product" onchange="filterProjects()">
+                        <option value="">All Products</option>
+                        <option value="Plush">Plush</option>
+                        <option value="Resin">Resin</option>
+                        <option value="Ceramics">Ceramics</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Filter by Stage:</label>
+                    <select id="filter-stage" onchange="filterProjects()">
+                        <option value="">All Stages</option>
+                        <option value="Design Created">Design Created</option>
+                        <option value="Specs Sent">Specs Sent</option>
+                        <option value="Sculpture">Sculpture</option>
+                        <option value="Painting">Painting</option>
+                        <option value="Product Approved">Product Approved</option>
+                    </select>
+                </div>
+            </div>
+            <div id="all-projects-list" class="projects-grid"></div>
+        </div>
+
+        <!-- Add Project Tab -->
+        <div id="add-project" class="tab-content">
+            <h2 style="margin-bottom: 25px;">Add New Project</h2>
+            <form id="project-form" onsubmit="addProject(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Project Name *</label>
+                        <input type="text" id="project-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Factory *</label>
+                        <select id="factory" required>
+                            <option value="">Select Factory</option>
+                            <option value="Seven Seas">Seven Seas (Plush - Alan)</option>
+                            <option value="Star Craft">Star Craft (Resin - Sanny)</option>
+                            <option value="Plus Wealth">Plus Wealth (Resin - Jenny/Fann)</option>
+                            <option value="Xiamen Adventure">Xiamen Adventure (Ceramics - Helen)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Type *</label>
+                        <select id="product-type" required>
+                            <option value="">Select Type</option>
+                            <option value="Plush">Plush</option>
+                            <option value="Resin">Resin</option>
+                            <option value="Ceramics">Ceramics</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Stage *</label>
+                        <select id="stage" required>
+                            <option value="Design Created">Design Created</option>
+                            <option value="Specs Sent">Specs Sent</option>
+                            <option value="Sculpture">Sculpture</option>
+                            <option value="Painting">Painting</option>
+                            <option value="Product Approved">Product Approved</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date *</label>
+                        <input type="date" id="due-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date Sent to Factory</label>
+                        <input type="date" id="date-sent">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Project Notes / Specifications</label>
+                    <textarea id="notes" placeholder="Enter specifications, dimensions, special requirements, etc."></textarea>
+                </div>
+
+                <div class="image-upload-section">
+                    <h3 style="margin-bottom: 15px;">Project Images</h3>
+                    <div class="image-upload-group">
+                        <h4>Design Artwork</h4>
+                        <input type="file" id="design-images" accept="image/*" multiple onchange="previewImages('design')">
+                        <div id="design-preview" class="image-preview"></div>
+                    </div>
+                    <div class="image-upload-group">
+                        <h4>Factory Sample Photos</h4>
+                        <input type="file" id="sample-images" accept="image/*" multiple onchange="previewImages('sample')">
+                        <div id="sample-preview" class="image-preview"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px; display: flex; gap: 15px;">
+                    <button type="submit" class="btn btn-primary">Add Project</button>
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('project-form').reset(); clearPreviews()">Clear Form</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Sample Tracking Tab -->
+        <div id="samples" class="tab-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                <h2>📦 Incoming Samples (From Factories)</h2>
+                <button class="btn btn-primary" onclick="showAddSampleModal()">➕ Add Incoming Sample</button>
+            </div>
+
+            <div class="alert-grid" style="margin-bottom: 30px;">
+                <div class="alert-card">
+                    <h3 id="samples-in-transit">0</h3>
+                    <p>Samples in Transit</p>
+                </div>
+                <div class="alert-card info">
+                    <h3 id="samples-arrived">0</h3>
+                    <p>Arrived - Pending Review</p>
+                </div>
+                <div class="alert-card warning">
+                    <h3 id="samples-needs-revision">0</h3>
+                    <p>Needs Revision</p>
+                </div>
+                <div class="alert-card" style="border-left-color: #28a745;">
+                    <h3 id="samples-approved">0</h3>
+                    <p>Approved</p>
+                </div>
+            </div>
+
+            <div class="filters" style="margin-bottom: 25px;">
+                <div class="filter-group">
+                    <label>Filter by Status:</label>
+                    <select id="filter-sample-status" onchange="filterSamples()">
+                        <option value="">All Statuses</option>
+                        <option value="Shipped">In Transit</option>
+                        <option value="Arrived">Arrived - Pending Review</option>
+                        <option value="Needs Revision">Needs Revision</option>
+                        <option value="Approved">Approved</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Filter by Factory:</label>
+                    <select id="filter-sample-factory" onchange="filterSamples()">
+                        <option value="">All Factories</option>
+                        <option value="Seven Seas">Seven Seas</option>
+                        <option value="Star Craft">Star Craft</option>
+                        <option value="Plus Wealth">Plus Wealth</option>
+                        <option value="Xiamen Adventure">Xiamen Adventure</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Filter by Sample Type:</label>
+                    <select id="filter-sample-type" onchange="filterSamples()">
+                        <option value="">All Types</option>
+                        <option value="Sculpture">Sculpture</option>
+                        <option value="Painted Sample">Painted Sample</option>
+                        <option value="Production Sample">Production Sample</option>
+                        <option value="Final Sample">Final Sample</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="samples-list" class="projects-grid"></div>
+        </div>
+
+        <!-- Outgoing Samples Tab -->
+        <div id="outgoing" class="tab-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                <h2>📤 Outgoing Samples (We Ship Out)</h2>
+                <button class="btn btn-primary" onclick="showAddOutgoingModal()">➕ Add Outgoing Sample</button>
+            </div>
+
+            <div class="alert-grid" style="margin-bottom: 30px;">
+                <div class="alert-card">
+                    <h3 id="outgoing-in-transit">0</h3>
+                    <p>In Transit</p>
+                </div>
+                <div class="alert-card info">
+                    <h3 id="outgoing-delivered">0</h3>
+                    <p>Delivered</p>
+                </div>
+                <div class="alert-card warning">
+                    <h3 id="outgoing-pending-feedback">0</h3>
+                    <p>Pending Feedback</p>
+                </div>
+                <div class="alert-card" style="border-left-color: #28a745;">
+                    <h3 id="outgoing-approved">0</h3>
+                    <p>Approved by Recipient</p>
+                </div>
+            </div>
+
+            <div class="filters" style="margin-bottom: 25px;">
+                <div class="filter-group">
+                    <label>Filter by Status:</label>
+                    <select id="filter-outgoing-status" onchange="filterOutgoing()">
+                        <option value="">All Statuses</option>
+                        <option value="Preparing">Preparing to Ship</option>
+                        <option value="Shipped">In Transit</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Pending Feedback">Pending Feedback</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected/Needs Changes</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Filter by Recipient Type:</label>
+                    <select id="filter-recipient-type" onchange="filterOutgoing()">
+                        <option value="">All Recipients</option>
+                        <option value="Customer">Customer</option>
+                        <option value="Retailer">Retailer</option>
+                        <option value="Internal">Internal Team</option>
+                        <option value="Trade Show">Trade Show</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Filter by Project:</label>
+                    <select id="filter-outgoing-project" onchange="filterOutgoing()">
+                        <option value="">All Projects</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="outgoing-list" class="projects-grid"></div>
+        </div>
+
+        <!-- Factory Performance Tab -->
+        <div id="factories" class="tab-content">
+            <h2 style="margin-bottom: 25px;">Factory Performance Metrics</h2>
+            <div id="factory-stats" class="stats-grid"></div>
+        </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Project Details</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Sample Modal -->
+    <div id="sample-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="sample-modal-title">Add New Sample</h2>
+                <button class="close-modal" onclick="closeSampleModal()">&times;</button>
+            </div>
+            <form id="sample-form" onsubmit="saveSample(event)">
+                <input type="hidden" id="sample-id">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Related Project *</label>
+                        <select id="sample-project" required>
+                            <option value="">Select Project</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sample Type *</label>
+                        <select id="sample-type" required>
+                            <option value="">Select Type</option>
+                            <option value="Sculpture">Sculpture</option>
+                            <option value="Painted Sample">Painted Sample</option>
+                            <option value="Production Sample">Production Sample</option>
+                            <option value="Final Sample">Final Sample</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select id="sample-status" required>
+                            <option value="Shipped">Shipped - In Transit</option>
+                            <option value="Arrived">Arrived - Pending Review</option>
+                            <option value="Needs Revision">Needs Revision</option>
+                            <option value="Approved">Approved</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ship Date</label>
+                        <input type="date" id="sample-ship-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Arrival Date</label>
+                        <input type="date" id="sample-expected-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Actual Arrival Date</label>
+                        <input type="date" id="sample-arrival-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Tracking Number</label>
+                        <input type="text" id="sample-tracking">
+                    </div>
+                    <div class="form-group">
+                        <label>Courier</label>
+                        <select id="sample-courier">
+                            <option value="">Select Courier</option>
+                            <option value="DHL">DHL</option>
+                            <option value="FedEx">FedEx</option>
+                            <option value="UPS">UPS</option>
+                            <option value="USPS">USPS</option>
+                            <option value="China Post">China Post</option>
+                            <option value="SF Express">SF Express</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Review Notes / Issues</label>
+                    <textarea id="sample-notes" placeholder="Add notes about the sample quality, issues found, or approval comments..."></textarea>
+                </div>
+
+                <div class="image-upload-section">
+                    <h3 style="margin-bottom: 15px;">Sample Photos</h3>
+                    <input type="file" id="sample-photos" accept="image/*" multiple onchange="previewSamplePhotos()">
+                    <div id="sample-photos-preview" class="image-preview"></div>
+                </div>
+
+                <div style="margin-top: 25px; display: flex; gap: 15px;">
+                    <button type="submit" class="btn btn-primary">Save Sample</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeSampleModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Outgoing Sample Modal -->
+    <div id="outgoing-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="outgoing-modal-title">Add Outgoing Sample</h2>
+                <button class="close-modal" onclick="closeOutgoingModal()">&times;</button>
+            </div>
+            <form id="outgoing-form" onsubmit="saveOutgoing(event)">
+                <input type="hidden" id="outgoing-id">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Related Project *</label>
+                        <select id="outgoing-project" required>
+                            <option value="">Select Project</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Name *</label>
+                        <input type="text" id="recipient-name" required placeholder="Company or person name">
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Type *</label>
+                        <select id="recipient-type" required>
+                            <option value="">Select Type</option>
+                            <option value="Customer">Customer</option>
+                            <option value="Retailer">Retailer</option>
+                            <option value="Internal">Internal Team</option>
+                            <option value="Trade Show">Trade Show</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Email</label>
+                        <input type="email" id="recipient-email" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select id="outgoing-status" required>
+                            <option value="Preparing">Preparing to Ship</option>
+                            <option value="Shipped">Shipped - In Transit</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Pending Feedback">Pending Feedback</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected/Needs Changes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity Sent</label>
+                        <input type="number" id="quantity-sent" min="1" placeholder="Number of samples">
+                    </div>
+                    <div class="form-group">
+                        <label>Ship Date</label>
+                        <input type="date" id="outgoing-ship-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Delivery Date</label>
+                        <input type="date" id="outgoing-expected-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Actual Delivery Date</label>
+                        <input type="date" id="outgoing-delivery-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Tracking Number</label>
+                        <input type="text" id="outgoing-tracking">
+                    </div>
+                    <div class="form-group">
+                        <label>Courier</label>
+                        <select id="outgoing-courier">
+                            <option value="">Select Courier</option>
+                            <option value="DHL">DHL</option>
+                            <option value="FedEx">FedEx</option>
+                            <option value="UPS">UPS</option>
+                            <option value="USPS">USPS</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Shipping Cost</label>
+                        <input type="number" id="shipping-cost" step="0.01" placeholder="Optional">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Shipping Address</label>
+                    <textarea id="shipping-address" placeholder="Full shipping address..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Purpose / Notes</label>
+                    <textarea id="outgoing-notes" placeholder="Why sending this sample? Special instructions? Feedback received?"></textarea>
+                </div>
+
+                <div class="image-upload-section">
+                    <h3 style="margin-bottom: 15px;">Sample Photos (Before Shipping)</h3>
+                    <input type="file" id="outgoing-photos" accept="image/*" multiple onchange="previewOutgoingPhotos()">
+                    <div id="outgoing-photos-preview" class="image-preview"></div>
+                </div>
+
+                <div style="margin-top: 25px; display: flex; gap: 15px;">
+                    <button type="submit" class="btn btn-primary">Save Outgoing Sample</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeOutgoingModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Project Modal -->
+    <div id="edit-project-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Project</h2>
+                <button class="close-modal" onclick="closeEditProjectModal()">&times;</button>
+            </div>
+            <form id="edit-project-form" onsubmit="saveProjectEdit(event)">
+                <input type="hidden" id="edit-project-id">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Project Name *</label>
+                        <input type="text" id="edit-project-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Factory *</label>
+                        <select id="edit-factory" required>
+                            <option value="">Select Factory</option>
+                            <option value="Seven Seas">Seven Seas (Plush - Alan)</option>
+                            <option value="Star Craft">Star Craft (Resin - Sanny)</option>
+                            <option value="Plus Wealth">Plus Wealth (Resin - Jenny/Fann)</option>
+                            <option value="Xiamen Adventure">Xiamen Adventure (Ceramics - Helen)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Type *</label>
+                        <select id="edit-product-type" required>
+                            <option value="">Select Type</option>
+                            <option value="Plush">Plush</option>
+                            <option value="Resin">Resin</option>
+                            <option value="Ceramics">Ceramics</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Stage *</label>
+                        <select id="edit-stage" required>
+                            <option value="Design Created">Design Created</option>
+                            <option value="Specs Sent">Specs Sent</option>
+                            <option value="Sculpture">Sculpture</option>
+                            <option value="Painting">Painting</option>
+                            <option value="Product Approved">Product Approved</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date *</label>
+                        <input type="date" id="edit-due-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date Sent to Factory</label>
+                        <input type="date" id="edit-date-sent">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Project Notes / Specifications</label>
+                    <textarea id="edit-notes" placeholder="Enter specifications, dimensions, special requirements, etc."></textarea>
+                </div>
+
+                <div class="image-upload-section">
+                    <h3 style="margin-bottom: 15px;">Update Project Images (Optional)</h3>
+                    <div class="image-upload-group">
+                        <h4>Design Artwork</h4>
+                        <input type="file" id="edit-design-images" accept="image/*" multiple onchange="previewEditImages('design')">
+                        <div id="edit-design-preview" class="image-preview"></div>
+                    </div>
+                    <div class="image-upload-group">
+                        <h4>Factory Sample Photos</h4>
+                        <input type="file" id="edit-sample-images" accept="image/*" multiple onchange="previewEditImages('sample')">
+                        <div id="edit-sample-preview" class="image-preview"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px; display: flex; gap: 15px;">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditProjectModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let projects = [];
+        let samples = [];
+        let outgoingSamples = [];
+        let designImages = {};
+        let sampleImages = {};
+        let samplePhotos = {};
+        let outgoingPhotos = {};
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('factoryProjects');
+            if (saved) {
+                projects = JSON.parse(saved);
+            }
+            const savedSamples = localStorage.getItem('factorySamples');
+            if (savedSamples) {
+                samples = JSON.parse(savedSamples);
+            }
+            const savedOutgoing = localStorage.getItem('outgoingSamples');
+            if (savedOutgoing) {
+                outgoingSamples = JSON.parse(savedOutgoing);
+            }
+            const savedDesignImages = localStorage.getItem('designImages');
+            if (savedDesignImages) {
+                designImages = JSON.parse(savedDesignImages);
+            }
+            const savedSampleImages = localStorage.getItem('sampleImages');
+            if (savedSampleImages) {
+                sampleImages = JSON.parse(savedSampleImages);
+            }
+            const savedSamplePhotos = localStorage.getItem('samplePhotos');
+            if (savedSamplePhotos) {
+                samplePhotos = JSON.parse(savedSamplePhotos);
+            }
+            const savedOutgoingPhotos = localStorage.getItem('outgoingPhotos');
+            if (savedOutgoingPhotos) {
+                outgoingPhotos = JSON.parse(savedOutgoingPhotos);
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('factoryProjects', JSON.stringify(projects));
+            localStorage.setItem('factorySamples', JSON.stringify(samples));
+            localStorage.setItem('outgoingSamples', JSON.stringify(outgoingSamples));
+            localStorage.setItem('designImages', JSON.stringify(designImages));
+            localStorage.setItem('sampleImages', JSON.stringify(sampleImages));
+            localStorage.setItem('samplePhotos', JSON.stringify(samplePhotos));
+            localStorage.setItem('outgoingPhotos', JSON.stringify(outgoingPhotos));
+        }
+
+        // Initialize
+        loadData();
+        updateDashboard();
+        renderAllProjects();
+        renderFactoryStats();
+
+        // Tab Switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'dashboard') updateDashboard();
+            if (tabName === 'projects') renderAllProjects();
+            if (tabName === 'samples') renderSamples();
+            if (tabName === 'outgoing') renderOutgoing();
+            if (tabName === 'factories') renderFactoryStats();
+        }
+
+        // Image Preview
+        function previewImages(type) {
+            const input = document.getElementById(`${type}-images`);
+            const preview = document.getElementById(`${type}-preview`);
+            preview.innerHTML = '';
+
+            for (let file of input.files) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function clearPreviews() {
+            document.getElementById('design-preview').innerHTML = '';
+            document.getElementById('sample-preview').innerHTML = '';
+        }
+
+        // Add Project
+        function addProject(event) {
+            event.preventDefault();
+
+            const project = {
+                id: Date.now(),
+                name: document.getElementById('project-name').value,
+                factory: document.getElementById('factory').value,
+                productType: document.getElementById('product-type').value,
+                stage: document.getElementById('stage').value,
+                dueDate: document.getElementById('due-date').value,
+                dateSent: document.getElementById('date-sent').value || new Date().toISOString().split('T')[0],
+                notes: document.getElementById('notes').value,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            // Save images
+            saveProjectImages(project.id, 'design');
+            saveProjectImages(project.id, 'sample');
+
+            projects.push(project);
+            saveData();
+
+            alert('Project added successfully!');
+            document.getElementById('project-form').reset();
+            clearPreviews();
+            updateDashboard();
+            renderAllProjects();
+            renderFactoryStats();
+        }
+
+        function saveProjectImages(projectId, type) {
+            const input = document.getElementById(`${type}-images`);
+            const images = [];
+
+            for (let file of input.files) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    images.push(e.target.result);
+                    if (type === 'design') {
+                        designImages[projectId] = images;
+                    } else {
+                        sampleImages[projectId] = images;
+                    }
+                    saveData();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Calculate Days Until Due
+        function daysUntilDue(dueDate) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const due = new Date(dueDate);
+            due.setHours(0, 0, 0, 0);
+            const diffTime = due - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            const overdue = projects.filter(p => daysUntilDue(p.dueDate) < 0 && p.stage !== 'Product Approved');
+            const dueSoon = projects.filter(p => {
+                const days = daysUntilDue(p.dueDate);
+                return days >= 0 && days <= 7 && p.stage !== 'Product Approved';
+            });
+            const active = projects.filter(p => p.stage !== 'Product Approved');
+            const samples = projects.filter(p => ['Sculpture', 'Painting'].includes(p.stage));
+
+            document.getElementById('overdue-count').textContent = overdue.length;
+            document.getElementById('due-soon-count').textContent = dueSoon.length;
+            document.getElementById('active-count').textContent = active.length;
+            document.getElementById('samples-count').textContent = samples.length;
+
+            renderProjectList('overdue-projects', overdue);
+            renderProjectList('upcoming-projects', dueSoon);
+            
+            const recent = [...projects].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)).slice(0, 5);
+            renderProjectList('recent-updates', recent);
+        }
+
+        // Render Project List
+        function renderProjectList(containerId, projectList) {
+            const container = document.getElementById(containerId);
+            
+            if (projectList.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h3>No projects to show</h3><p>All caught up! 🎉</p></div>';
+                return;
+            }
+
+            container.innerHTML = projectList.map(project => {
+                const days = daysUntilDue(project.dueDate);
+                let statusBadge = '';
+                let cardClass = '';
+
+                if (days < 0) {
+                    statusBadge = `<span class="badge badge-overdue">${Math.abs(days)} days overdue</span>`;
+                    cardClass = 'overdue';
+                } else if (days <= 3) {
+                    statusBadge = `<span class="badge badge-warning">Due in ${days} days</span>`;
+                    cardClass = 'warning';
+                } else if (days <= 7) {
+                    statusBadge = `<span class="badge badge-info">Due in ${days} days</span>`;
+                }
+
+                return `
+                    <div class="project-card ${cardClass}">
+                        <div class="project-header">
+                            <div class="project-title">${project.name}</div>
+                            ${statusBadge}
+                        </div>
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Factory</span>
+                                <span class="meta-value">${project.factory}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Product Type</span>
+                                <span class="meta-value">${project.productType}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Current Stage</span>
+                                <span class="meta-value">${project.stage}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Due Date</span>
+                                <span class="meta-value">${new Date(project.dueDate).toLocaleDateString()}</span>
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" onclick="viewProject(${project.id})">View Details</button>
+                            <button class="btn btn-secondary" onclick="editProject(${project.id})">Edit Project</button>
+                            <button class="btn btn-success" onclick="generateFollowUp(${project.id})">Generate Follow-Up</button>
+                            <button class="btn btn-secondary" onclick="updateStage(${project.id})">Update Stage</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // View Project Details
+        function viewProject(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            const days = daysUntilDue(project.dueDate);
+            const designImgs = designImages[projectId] || [];
+            const sampleImgs = sampleImages[projectId] || [];
+
+            document.getElementById('modal-body').innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h3>${project.name}</h3>
+                    <p style="color: #6c757d;">Created: ${new Date(project.createdAt).toLocaleDateString()}</p>
+                </div>
+                
+                <div class="project-meta" style="margin-bottom: 20px;">
+                    <div class="meta-item">
+                        <span class="meta-label">Factory</span>
+                        <span class="meta-value">${project.factory}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Product Type</span>
+                        <span class="meta-value">${project.productType}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Current Stage</span>
+                        <span class="meta-value">${project.stage}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Due Date</span>
+                        <span class="meta-value">${new Date(project.dueDate).toLocaleDateString()} (${days >= 0 ? days + ' days left' : Math.abs(days) + ' days overdue'})</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Date Sent</span>
+                        <span class="meta-value">${new Date(project.dateSent).toLocaleDateString()}</span>
+                    </div>
+                </div>
+
+                ${project.notes ? `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Notes & Specifications:</h4>
+                        <p style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 8px;">${project.notes}</p>
+                    </div>
+                ` : ''}
+
+                ${designImgs.length > 0 ? `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Design Artwork:</h4>
+                        <div class="image-preview">
+                            ${designImgs.map(img => `<img src="${img}" style="width: 150px; height: 150px;">`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${sampleImgs.length > 0 ? `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Factory Sample Photos:</h4>
+                        <div class="image-preview">
+                            ${sampleImgs.map(img => `<img src="${img}" style="width: 150px; height: 150px;">`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button class="btn btn-primary" onclick="editProject(${projectId}); closeModal();">Edit Project</button>
+                    <button class="btn btn-success" onclick="quickUpdateDeadline(${projectId})">Update Deadline</button>
+                    <button class="btn btn-success" onclick="quickUpdateNotes(${projectId})">Update Notes</button>
+                    <button class="btn btn-danger" onclick="deleteProject(${projectId})">Delete Project</button>
+                    <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+                </div>
+            `;
+
+            document.getElementById('project-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').classList.remove('active');
+        }
+
+        // Generate Follow-Up Message
+        function generateFollowUp(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            const days = daysUntilDue(project.dueDate);
+            const contact = getFactoryContact(project.factory);
+            
+            let message = `Hi ${contact},\n\n`;
+            
+            if (days < 0) {
+                message += `I wanted to follow up on the ${project.name} project. The deadline was ${Math.abs(days)} days ago on ${new Date(project.dueDate).toLocaleDateString()}.\n\n`;
+                message += `Current stage: ${project.stage}\n\n`;
+                message += `Can you please provide an update on the status and when we can expect the next deliverable?\n\n`;
+            } else {
+                message += `I'm following up on the ${project.name} project.\n\n`;
+                message += `Current stage: ${project.stage}\n`;
+                message += `Due date: ${new Date(project.dueDate).toLocaleDateString()} (${days} days from now)\n\n`;
+                message += `Can you confirm we're on track to meet this deadline?\n\n`;
+            }
+            
+            message += `Please send an update at your earliest convenience.\n\nThank you!`;
+
+            alert('Follow-up message generated! Copy the text below:\n\n' + message);
+        }
+
+        function getFactoryContact(factory) {
+            const contacts = {
+                'Seven Seas': 'Alan',
+                'Star Craft': 'Sanny',
+                'Plus Wealth': 'Jenny',
+                'Xiamen Adventure': 'Helen'
+            };
+            return contacts[factory] || 'there';
+        }
+
+        // Update Stage
+        function updateStage(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            const stages = ['Design Created', 'Specs Sent', 'Sculpture', 'Painting', 'Product Approved'];
+            const currentIndex = stages.indexOf(project.stage);
+            
+            if (currentIndex < stages.length - 1) {
+                project.stage = stages[currentIndex + 1];
+                project.updatedAt = new Date().toISOString();
+                saveData();
+                updateDashboard();
+                renderAllProjects();
+                alert(`Project stage updated to: ${project.stage}`);
+            } else {
+                alert('Project is already at final stage!');
+            }
+        }
+
+        // Delete Project
+        function deleteProject(projectId) {
+            if (confirm('Are you sure you want to delete this project?')) {
+                projects = projects.filter(p => p.id !== projectId);
+                delete designImages[projectId];
+                delete sampleImages[projectId];
+                saveData();
+                closeModal();
+                updateDashboard();
+                renderAllProjects();
+                renderFactoryStats();
+                alert('Project deleted successfully!');
+            }
+        }
+
+        // Render All Projects
+        function renderAllProjects() {
+            renderProjectList('all-projects-list', projects);
+        }
+
+        // Filter Projects
+        function filterProjects() {
+            const factory = document.getElementById('filter-factory').value;
+            const product = document.getElementById('filter-product').value;
+            const stage = document.getElementById('filter-stage').value;
+
+            let filtered = projects;
+
+            if (factory) filtered = filtered.filter(p => p.factory === factory);
+            if (product) filtered = filtered.filter(p => p.productType === product);
+            if (stage) filtered = filtered.filter(p => p.stage === stage);
+
+            renderProjectList('all-projects-list', filtered);
+        }
+
+        // Render Factory Stats
+        function renderFactoryStats() {
+            const factories = ['Seven Seas', 'Star Craft', 'Plus Wealth', 'Xiamen Adventure'];
+            const statsContainer = document.getElementById('factory-stats');
+
+            statsContainer.innerHTML = factories.map(factory => {
+                const factoryProjects = projects.filter(p => p.factory === factory);
+                const overdue = factoryProjects.filter(p => daysUntilDue(p.dueDate) < 0 && p.stage !== 'Product Approved').length;
+                const onTime = factoryProjects.filter(p => daysUntilDue(p.dueDate) >= 0 || p.stage === 'Product Approved').length;
+                const active = factoryProjects.filter(p => p.stage !== 'Product Approved').length;
+                const completed = factoryProjects.filter(p => p.stage === 'Product Approved').length;
+
+                // Calculate average timeline
+                const completedProjects = factoryProjects.filter(p => p.stage === 'Product Approved');
+                let avgDays = 'N/A';
+                if (completedProjects.length > 0) {
+                    const totalDays = completedProjects.reduce((sum, p) => {
+                        const start = new Date(p.dateSent);
+                        const end = new Date(p.updatedAt);
+                        return sum + Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+                    }, 0);
+                    avgDays = Math.round(totalDays / completedProjects.length) + ' days';
+                }
+
+                return `
+                    <div class="stat-card">
+                        <h3>${factory}</h3>
+                        <div class="stat-row">
+                            <span>Total Projects:</span>
+                            <strong>${factoryProjects.length}</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Active Projects:</span>
+                            <strong>${active}</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Completed:</span>
+                            <strong style="color: #28a745;">${completed}</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Overdue:</span>
+                            <strong style="color: #dc3545;">${overdue}</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>On Time:</span>
+                            <strong style="color: #28a745;">${onTime}</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Avg. Timeline:</span>
+                            <strong>${avgDays}</strong>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Sample Tracking Functions
+        function showAddSampleModal() {
+            document.getElementById('sample-modal-title').textContent = 'Add New Sample';
+            document.getElementById('sample-form').reset();
+            document.getElementById('sample-id').value = '';
+            document.getElementById('sample-photos-preview').innerHTML = '';
+            
+            // Populate project dropdown
+            const projectSelect = document.getElementById('sample-project');
+            projectSelect.innerHTML = '<option value="">Select Project</option>' + 
+                projects.map(p => `<option value="${p.id}">${p.name} - ${p.factory}</option>`).join('');
+            
+            document.getElementById('sample-modal').classList.add('active');
+        }
+
+        function closeSampleModal() {
+            document.getElementById('sample-modal').classList.remove('active');
+        }
+
+        function previewSamplePhotos() {
+            const input = document.getElementById('sample-photos');
+            const preview = document.getElementById('sample-photos-preview');
+            preview.innerHTML = '';
+
+            for (let file of input.files) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveSample(event) {
+            event.preventDefault();
+
+            const sampleId = document.getElementById('sample-id').value;
+            const projectId = parseInt(document.getElementById('sample-project').value);
+            const project = projects.find(p => p.id === projectId);
+
+            const sample = {
+                id: sampleId ? parseInt(sampleId) : Date.now(),
+                projectId: projectId,
+                projectName: project ? project.name : '',
+                factory: project ? project.factory : '',
+                sampleType: document.getElementById('sample-type').value,
+                status: document.getElementById('sample-status').value,
+                shipDate: document.getElementById('sample-ship-date').value,
+                expectedDate: document.getElementById('sample-expected-date').value,
+                arrivalDate: document.getElementById('sample-arrival-date').value,
+                tracking: document.getElementById('sample-tracking').value,
+                courier: document.getElementById('sample-courier').value,
+                notes: document.getElementById('sample-notes').value,
+                createdAt: sampleId ? samples.find(s => s.id === parseInt(sampleId)).createdAt : new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            // Save photos
+            const input = document.getElementById('sample-photos');
+            if (input.files.length > 0) {
+                const photos = [];
+                let filesProcessed = 0;
+
+                for (let file of input.files) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        photos.push(e.target.result);
+                        filesProcessed++;
+                        
+                        if (filesProcessed === input.files.length) {
+                            samplePhotos[sample.id] = photos;
+                            finalizeSaveSample(sample, sampleId);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            } else {
+                finalizeSaveSample(sample, sampleId);
+            }
+        }
+
+        function finalizeSaveSample(sample, sampleId) {
+            if (sampleId) {
+                const index = samples.findIndex(s => s.id === parseInt(sampleId));
+                samples[index] = sample;
+            } else {
+                samples.push(sample);
+            }
+
+            saveData();
+            closeSampleModal();
+            renderSamples();
+            updateDashboard();
+            alert('Sample saved successfully!');
+        }
+
+        function renderSamples() {
+            // Update stats
+            const inTransit = samples.filter(s => s.status === 'Shipped').length;
+            const arrived = samples.filter(s => s.status === 'Arrived').length;
+            const needsRevision = samples.filter(s => s.status === 'Needs Revision').length;
+            const approved = samples.filter(s => s.status === 'Approved').length;
+
+            document.getElementById('samples-in-transit').textContent = inTransit;
+            document.getElementById('samples-arrived').textContent = arrived;
+            document.getElementById('samples-needs-revision').textContent = needsRevision;
+            document.getElementById('samples-approved').textContent = approved;
+
+            // Render samples list
+            filterSamples();
+        }
+
+        function filterSamples() {
+            const status = document.getElementById('filter-sample-status').value;
+            const factory = document.getElementById('filter-sample-factory').value;
+            const type = document.getElementById('filter-sample-type').value;
+
+            let filtered = samples;
+
+            if (status) filtered = filtered.filter(s => s.status === status);
+            if (factory) filtered = filtered.filter(s => s.factory === factory);
+            if (type) filtered = filtered.filter(s => s.sampleType === type);
+
+            renderSamplesList(filtered);
+        }
+
+        function renderSamplesList(sampleList) {
+            const container = document.getElementById('samples-list');
+
+            if (sampleList.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h3>No samples to show</h3><p>Add a sample to start tracking</p></div>';
+                return;
+            }
+
+            container.innerHTML = sampleList.map(sample => {
+                let statusBadge = '';
+                let cardClass = '';
+
+                if (sample.status === 'Shipped') {
+                    statusBadge = '<span class="badge badge-info">In Transit</span>';
+                } else if (sample.status === 'Arrived') {
+                    statusBadge = '<span class="badge badge-warning">Pending Review</span>';
+                    cardClass = 'warning';
+                } else if (sample.status === 'Needs Revision') {
+                    statusBadge = '<span class="badge badge-overdue">Needs Revision</span>';
+                    cardClass = 'overdue';
+                } else if (sample.status === 'Approved') {
+                    statusBadge = '<span class="badge badge-success">Approved</span>';
+                }
+
+                // Calculate transit time
+                let transitInfo = '';
+                if (sample.shipDate) {
+                    const shipped = new Date(sample.shipDate);
+                    const today = new Date();
+                    const arrived = sample.arrivalDate ? new Date(sample.arrivalDate) : today;
+                    const daysInTransit = Math.ceil((arrived - shipped) / (1000 * 60 * 60 * 24));
+                    
+                    if (sample.status === 'Shipped' && sample.expectedDate) {
+                        const expected = new Date(sample.expectedDate);
+                        const daysUntilExpected = Math.ceil((expected - today) / (1000 * 60 * 60 * 24));
+                        transitInfo = `<div class="meta-item">
+                            <span class="meta-label">Expected Arrival</span>
+                            <span class="meta-value">${daysUntilExpected >= 0 ? 'In ' + daysUntilExpected + ' days' : Math.abs(daysUntilExpected) + ' days overdue'}</span>
+                        </div>`;
+                    } else if (sample.arrivalDate) {
+                        transitInfo = `<div class="meta-item">
+                            <span class="meta-label">Transit Time</span>
+                            <span class="meta-value">${daysInTransit} days</span>
+                        </div>`;
+                    }
+                }
+
+                return `
+                    <div class="project-card ${cardClass}">
+                        <div class="project-header">
+                            <div class="project-title">${sample.projectName}</div>
+                            ${statusBadge}
+                        </div>
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Factory</span>
+                                <span class="meta-value">${sample.factory}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Sample Type</span>
+                                <span class="meta-value">${sample.sampleType}</span>
+                            </div>
+                            ${sample.tracking ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Tracking</span>
+                                    <span class="meta-value">${sample.tracking}</span>
+                                </div>
+                            ` : ''}
+                            ${sample.courier ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Courier</span>
+                                    <span class="meta-value">${sample.courier}</span>
+                                </div>
+                            ` : ''}
+                            ${sample.shipDate ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Ship Date</span>
+                                    <span class="meta-value">${new Date(sample.shipDate).toLocaleDateString()}</span>
+                                </div>
+                            ` : ''}
+                            ${sample.arrivalDate ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Arrival Date</span>
+                                    <span class="meta-value">${new Date(sample.arrivalDate).toLocaleDateString()}</span>
+                                </div>
+                            ` : ''}
+                            ${transitInfo}
+                        </div>
+                        ${sample.notes ? `
+                            <div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 6px; font-size: 13px;">
+                                <strong>Notes:</strong> ${sample.notes}
+                            </div>
+                        ` : ''}
+                        <div class="project-actions">
+                            <button class="btn btn-primary" onclick="viewSample(${sample.id})">View Details</button>
+                            <button class="btn btn-secondary" onclick="editSample(${sample.id})">Edit</button>
+                            ${sample.status === 'Shipped' ? `
+                                <button class="btn btn-success" onclick="markSampleArrived(${sample.id})">Mark Arrived</button>
+                            ` : ''}
+                            ${sample.status === 'Arrived' ? `
+                                <button class="btn btn-success" onclick="approveSample(${sample.id})">Approve</button>
+                                <button class="btn btn-danger" onclick="requestRevision(${sample.id})">Request Revision</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewSample(sampleId) {
+            const sample = samples.find(s => s.id === sampleId);
+            if (!sample) return;
+
+            const photos = samplePhotos[sampleId] || [];
+
+            document.getElementById('modal-body').innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h3>${sample.projectName} - ${sample.sampleType}</h3>
+                    <p style="color: #6c757d;">Added: ${new Date(sample.createdAt).toLocaleDateString()}</p>
+                </div>
+                
+                <div class="project-meta" style="margin-bottom: 20px;">
+                    <div class="meta-item">
+                        <span class="meta-label">Factory</span>
+                        <span class="meta-value">${sample.factory}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Status</span>
+                        <span class="meta-value">${sample.status}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Sample Type</span>
+                        <span class="meta-value">${sample.sampleType}</span>
+                    </div>
+                    ${sample.tracking ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Tracking Number</span>
+                            <span class="meta-value">${sample.tracking}</span>
+                        </div>
+                    ` : ''}
+                    ${sample.courier ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Courier</span>
+                            <span class="meta-value">${sample.courier}</span>
+                        </div>
+                    ` : ''}
+                    ${sample.shipDate ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Ship Date</span>
+                            <span class="meta-value">${new Date(sample.shipDate).toLocaleDateString()}</span>
+                        </div>
+                    ` : ''}
+                    ${sample.expectedDate ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Expected Arrival</span>
+                            <span class="meta-value">${new Date(sample.expectedDate).toLocaleDateString()}</span>
+                        </div>
+                    ` : ''}
+                    ${sample.arrivalDate ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Actual Arrival</span>
+                            <span class="meta-value">${new Date(sample.arrivalDate).toLocaleDateString()}</span>
+                        </div>
+                    ` : ''}
+                </div>
+
+                ${sample.notes ? `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Review Notes:</h4>
+                        <p style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 8px;">${sample.notes}</p>
+                    </div>
+                ` : ''}
+
+                ${photos.length > 0 ? `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Sample Photos:</h4>
+                        <div class="image-preview">
+                            ${photos.map(img => `<img src="${img}" style="width: 150px; height: 150px;">`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button class="btn btn-secondary" onclick="editSample(${sampleId}); closeModal();">Edit Sample</button>
+                    <button class="btn btn-success" onclick="quickUpdateSampleNotes(${sampleId})">Update Notes</button>
+                    <button class="btn btn-danger" onclick="deleteSample(${sampleId})">Delete Sample</button>
+                    <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+                </div>
+            `;
+
+            document.getElementById('project-modal').classList.add('active');
+        }
+
+        function editSample(sampleId) {
+            const sample = samples.find(s => s.id === sampleId);
+            if (!sample) return;
+
+            document.getElementById('sample-modal-title').textContent = 'Edit Sample';
+            document.getElementById('sample-id').value = sample.id;
+            
+            // Populate project dropdown
+            const projectSelect = document.getElementById('sample-project');
+            projectSelect.innerHTML = '<option value="">Select Project</option>' + 
+                projects.map(p => `<option value="${p.id}" ${p.id === sample.projectId ? 'selected' : ''}>${p.name} - ${p.factory}</option>`).join('');
+            
+            document.getElementById('sample-type').value = sample.sampleType;
+            document.getElementById('sample-status').value = sample.status;
+            document.getElementById('sample-ship-date').value = sample.shipDate || '';
+            document.getElementById('sample-expected-date').value = sample.expectedDate || '';
+            document.getElementById('sample-arrival-date').value = sample.arrivalDate || '';
+            document.getElementById('sample-tracking').value = sample.tracking || '';
+            document.getElementById('sample-courier').value = sample.courier || '';
+            document.getElementById('sample-notes').value = sample.notes || '';
+
+            // Show existing photos
+            const photos = samplePhotos[sampleId] || [];
+            const preview = document.getElementById('sample-photos-preview');
+            preview.innerHTML = photos.map(img => `<img src="${img}">`).join('');
+
+            document.getElementById('sample-modal').classList.add('active');
+        }
+
+        function markSampleArrived(sampleId) {
+            const sample = samples.find(s => s.id === sampleId);
+            if (!sample) return;
+
+            sample.status = 'Arrived';
+            sample.arrivalDate = new Date().toISOString().split('T')[0];
+            sample.updatedAt = new Date().toISOString();
+            saveData();
+            renderSamples();
+            alert('Sample marked as arrived!');
+        }
+
+        function approveSample(sampleId) {
+            const sample = samples.find(s => s.id === sampleId);
+            if (!sample) return;
+
+            sample.status = 'Approved';
+            sample.updatedAt = new Date().toISOString();
+            saveData();
+            renderSamples();
+            alert('Sample approved!');
+        }
+
+        function requestRevision(sampleId) {
+            const sample = samples.find(s => s.id === sampleId);
+            if (!sample) return;
+
+            const notes = prompt('Enter revision notes:');
+            if (notes !== null) {
+                sample.status = 'Needs Revision';
+                sample.notes = (sample.notes ? sample.notes + '\n\n' : '') + 'REVISION REQUEST (' + new Date().toLocaleDateString() + '): ' + notes;
+                sample.updatedAt = new Date().toISOString();
+                saveData();
+                renderSamples();
+                alert('Revision requested!');
+            }
+        }
+
+        function deleteSample(sampleId) {
+            if (confirm('Are you sure you want to delete this sample record?')) {
+                samples = samples.filter(s => s.id !== sampleId);
+                delete samplePhotos[sampleId];
+                saveData();
+                closeModal();
+                renderSamples();
+                alert('Sample deleted successfully!');
+            }
+        }
+
+        // Outgoing Samples Functions
+        function showAddOutgoingModal() {
+            document.getElementById('outgoing-modal-title').textContent = 'Add Outgoing Sample';
+            document.getElementById('outgoing-form').reset();
+            document.getElementById('outgoing-id').value = '';
+            document.getElementById('outgoing-photos-preview').innerHTML = '';
+            
+            // Populate project dropdown
+            const projectSelect = document.getElementById('outgoing-project');
+            projectSelect.innerHTML = '<option value="">Select Project</option>' + 
+                projects.map(p => `<option value="${p.id}">${p.name} - ${p.factory}</option>`).join('');
+            
+            document.getElementById('outgoing-modal').classList.add('active');
+        }
+
+        function closeOutgoingModal() {
+            document.getElementById('outgoing-modal').classList.remove('active');
+        }
+
+        function previewOutgoingPhotos() {
+            const input = document.getElementById('outgoing-photos');
+            const preview = document.getElementById('outgoing-photos-preview');
+            preview.innerHTML = '';
+
+            for (let file of input.files) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveOutgoing(event) {
+            event.preventDefault();
+
+            const outgoingId = document.getElementById('outgoing-id').value;
+            const projectId = parseInt(document.getElementById('outgoing-project').value);
+            const project = projects.find(p => p.id === projectId);
+
+            const outgoing = {
+                id: outgoingId ? parseInt(outgoingId) : Date.now(),
+                projectId: projectId,
+                projectName: project ? project.name : '',
+                recipientName: document.getElementById('recipient-name').value,
+                recipientType: document.getElementById('recipient-type').value,
+                recipientEmail: document.getElementById('recipient-email').value,
+                status: document.getElementById('outgoing-status').value,
+                quantitySent: document.getElementById('quantity-sent').value,
+                shipDate: document.getElementById('outgoing-ship-date').value,
+                expectedDate: document.getElementById('outgoing-expected-date').value,
+                deliveryDate: document.getElementById('outgoing-delivery-date').value,
+                tracking: document.getElementById('outgoing-tracking').value,
+                courier: document.getElementById('outgoing-courier').value,
+                shippingCost: document.getElementById('shipping-cost').value,
+                shippingAddress: document.getElementById('shipping-address').value,
+                notes: document.getElementById('outgoing-notes').value,
+                createdAt: outgoingId ? outgoingSamples.find(s => s.id === parseInt(outgoingId)).createdAt : new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            // Save photos
+            const input = document.getElementById('outgoing-photos');
+            if (input.files.length > 0) {
+                const photos = [];
+                let filesProcessed = 0;
+
+                for (let file of input.files) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        photos.push(e.target.result);
+                        filesProcessed++;
+                        
+                        if (filesProcessed === input.files.length) {
+                            outgoingPhotos[outgoing.id] = photos;
+                            finalizeSaveOutgoing(outgoing, outgoingId);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            } else {
+                finalizeSaveOutgoing(outgoing, outgoingId);
+            }
+        }
+
+        function finalizeSaveOutgoing(outgoing, outgoingId) {
+            if (outgoingId) {
+                const index = outgoingSamples.findIndex(s => s.id === parseInt(outgoingId));
+                outgoingSamples[index] = outgoing;
+            } else {
+                outgoingSamples.push(outgoing);
+            }
+
+            saveData();
+            closeOutgoingModal();
+            renderOutgoing();
+            alert('Outgoing sample saved successfully!');
+        }
+
+        function renderOutgoing() {
+            // Update stats
+            const inTransit = outgoingSamples.filter(s => s.status === 'Shipped').length;
+            const delivered = outgoingSamples.filter(s => s.status === 'Delivered').length;
+            const pendingFeedback = outgoingSamples.filter(s => s.status === 'Pending Feedback').length;
+            const approved = outgoingSamples.filter(s => s.status === 'Approved').length;
+
+            document.getElementById('outgoing-in-transit').textContent = inTransit;
+            document.getElementById('outgoing-delivered').textContent = delivered;
+            document.getElementById('outgoing-pending-feedback').textContent = pendingFeedback;
+            document.getElementById('outgoing-approved').textContent = approved;
+
+            // Populate project filter
+            const projectFilter = document.getElementById('filter-outgoing-project');
+            const uniqueProjects = [...new Set(outgoingSamples.map(s => s.projectName))];
+            projectFilter.innerHTML = '<option value="">All Projects</option>' + 
+                uniqueProjects.map(p => `<option value="${p}">${p}</option>`).join('');
+
+            // Render list
+            filterOutgoing();
+        }
+
+        function filterOutgoing() {
+            const status = document.getElementById('filter-outgoing-status').value;
+            const recipientType = document.getElementById('filter-recipient-type').value;
+            const project = document.getElementById('filter-outgoing-project').value;
+
+            let filtered = outgoingSamples;
+
+            if (status) filtered = filtered.filter(s => s.status === status);
+            if (recipientType) filtered = filtered.filter(s => s.recipientType === recipientType);
+            if (project) filtered = filtered.filter(s => s.projectName === project);
+
+            renderOutgoingList(filtered);
+        }
+
+        function renderOutgoingList(outgoingList) {
+            const container = document.getElementById('outgoing-list');
+
+            if (outgoingList.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h3>No outgoing samples</h3><p>Add an outgoing sample to start tracking</p></div>';
+                return;
+            }
+
+            container.innerHTML = outgoingList.map(outgoing => {
+                let statusBadge = '';
+                let cardClass = '';
+
+                if (outgoing.status === 'Preparing') {
+                    statusBadge = '<span class="badge" style="background: #6c757d; color: white;">Preparing</span>';
+                } else if (outgoing.status === 'Shipped') {
+                    statusBadge = '<span class="badge badge-info">In Transit</span>';
+                } else if (outgoing.status === 'Delivered') {
+                    statusBadge = '<span class="badge badge-success">Delivered</span>';
+                } else if (outgoing.status === 'Pending Feedback') {
+                    statusBadge = '<span class="badge badge-warning">Pending Feedback</span>';
+                    cardClass = 'warning';
+                } else if (outgoing.status === 'Approved') {
+                    statusBadge = '<span class="badge badge-success">Approved</span>';
+                } else if (outgoing.status === 'Rejected') {
+                    statusBadge = '<span class="badge badge-overdue">Rejected</span>';
+                    cardClass = 'overdue';
+                }
+
+                // Calculate transit time
+                let transitInfo = '';
+                if (outgoing.shipDate) {
+                    const shipped = new Date(outgoing.shipDate);
+                    const today = new Date();
+                    const delivered = outgoing.deliveryDate ? new Date(outgoing.deliveryDate) : today;
+                    
+                    if (outgoing.status === 'Shipped' && outgoing.expectedDate) {
+                        const expected = new Date(outgoing.expectedDate);
+                        const daysUntilExpected = Math.ceil((expected - today) / (1000 * 60 * 60 * 24));
+                        transitInfo = `<div class="meta-item">
+                            <span class="meta-label">Expected Delivery</span>
+                            <span class="meta-value">${daysUntilExpected >= 0 ? 'In ' + daysUntilExpected + ' days' : Math.abs(daysUntilExpected) + ' days overdue'}</span>
+                        </div>`;
+                    } else if (outgoing.deliveryDate) {
+                        const daysInTransit = Math.ceil((delivered - shipped) / (1000 * 60 * 60 * 24));
+                        transitInfo = `<div class="meta-item">
+                            <span class="meta-label">Transit Time</span>
+                            <span class="meta-value">${daysInTransit} days</span>
+                        </div>`;
+                    }
+                }
+
+                return `
+                    <div class="project-card ${cardClass}">
+                        <div class="project-header">
+                            <div class="project-title">${outgoing.projectName}</div>
+                            ${statusBadge}
+                        </div>
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Recipient</span>
+                                <span class="meta-value">${outgoing.recipientName}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Type</span>
+                                <span class="meta-value">${outgoing.recipientType}</span>
+                            </div>
+                            ${outgoing.quantitySent ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Quantity</span>
+                                    <span class="meta-value">${outgoing.quantitySent}</span>
+                                </div>
+                            ` : ''}
+                            ${outgoing.tracking ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Tracking</span>
+                                    <span class="meta-value">${outgoing.tracking}</span>
+                                </div>
+                            ` : ''}
+                            ${outgoing.courier ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Courier</span>
+                                    <span class="meta-value">${outgoing.courier}</span>
+                                </div>
+                            ` : ''}
+                            ${outgoing.shipDate ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Ship Date</span>
+                                    <span class="meta-value">${new Date(outgoing.shipDate).toLocaleDateString()}</span>
+                                </div>
+                            ` : ''}
+                            ${outgoing.deliveryDate ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Delivery Date</span>
+                                    <span class="meta-value">${new Date(outgoing.deliveryDate).toLocaleDateString()}</span>
+                                </div>
+                            ` : ''}
+                            ${transitInfo}
+                            ${outgoing.shippingCost ? `
+                                <div class="meta-item">
+                                    <span class="meta-label">Shipping Cost</span>
+                                    <span class="meta-value">$${parseFloat(outgoing.shippingCost).toFixed(2)}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        ${outgoing.notes ? `
+                            <div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 6px; font-size: 13px;">
+                                <strong>Notes:</strong> ${outgoing.notes}
+                            </div>
+                        ` : ''}
+                        <div class="project-actions">
+                            <button class="btn btn-primary" onclick="viewOutgoing(${outgoing.id})">View Details</button>
+                            <button class="btn btn-secondary" onclick="editOutgoing(${outgoing.id})">Edit</button>
+                            ${outgoing.status === 'Shipped' ? `
+                                <button class="btn btn-success" onclick="markOutgoingDelivered(${outgoing.id})">Mark Delivered</button>
+                            ` : ''}
+                            ${outgoing.status === 'Delivered' || outgoing.status === 'Pending Feedback' ? `
+                                <button class="btn btn-success" onclick="markOutgoingApproved(${outgoing.id})">Mark Approved</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewOutgoing(outgoingId) {
+            const outgoing = outgoingSamples.find(s => s.id === outgoingId);
+            if (!outgoing) return;
+
+            const photos = outgoingPhotos[outgoingId] || [];
+
+            document.getElementById('modal-body').innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h3>${outgoing.projectName}</h3>
+                    <p style="color: #6c757d;">Sent to: ${outgoing.recipientName} (${outgoing.recipientType})</p>
+                    <p style="color: #6c757d;">Created: ${new Date(outgoing.createdAt).toLocaleDateString()}</p>
+                </div>
+                
+                <div class="project-meta" style="margin-bottom: 20px;">
+                    <div class="meta-item">
+                        <span class="meta-label">Status</span>
+                        <span class="meta-value">${outgoing.status}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Recipient</span>
+                        <span class="meta-value">${outgoing.recipientName}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Recipient Type</span>
+                        <span class="meta-value">${outgoing.recipientType}</span>
+                    </div>
+                    ${outgoing.recipientEmail ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Email</span>
+                            <span class="meta-value">${outgoing.recipientEmail}</span>
+                        </div>
+                    ` : ''}
+                    ${outgoing.quantitySent ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Quantity Sent</span>
+                            <span class="meta-value">${outgoing.quantitySent}</span>
+                        </div>
+                    ` : ''}
+                    ${outgoing.tracking ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Tracking Number</span>
+                            <span class="meta-value">${outgoing.tracking}</span>
+                        </div>
+                    ` : ''}
+                    ${outgoing.courier ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Courier</span>
+                            <span class="meta-value">${outgoing.courier}</span>
+                        </div>
+                    ` : ''}
+                    ${outgoing.shipDate ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Ship Date</span>
+                            <span class="meta-value">${new Date(outgoing.shipDate).toLocaleDateString()}</span>
+                        </div>
+                    ` : ''}
+                    ${outgoing.expectedDate ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Expected Delivery</span>
+                            <span class="meta-value">${new Date(outgoing.expectedDate).toLocaleDateString()}</span>
+                        </div>
+                    ` : ''}
+                    ${outgoing.deliveryDate ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Actual Delivery</span>
+                            <span class="meta-value">${new Date(outgoing.deliveryDate).toLocaleDateString()}</span>
+                        </div>
+                    ` : ''}
+                    ${outgoing.shippingCost ? `
+                        <div class="meta-item">
+                            <span class="meta-label">Shipping Cost</span>
+                            <span class="meta-value">$${parseFloat(outgoing.shippingCost).toFixed(2)}</span>
+                        </div>
+                    ` : ''}
+                </div>
+
+                ${outgoing.shippingAddress ? `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Shipping Address:</h4>
+                        <p style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 8px;">${outgoing.shippingAddress}</p>
+                    </div>
+                ` : ''}
+
+                ${outgoing.notes ? `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Purpose / Notes:</h4>
+                        <p style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 8px;">${outgoing.notes}</p>
+                    </div>
+                ` : ''}
+
+                ${photos.length > 0 ? `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Sample Photos:</h4>
+                        <div class="image-preview">
+                            ${photos.map(img => `<img src="${img}" style="width: 150px; height: 150px;">`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button class="btn btn-secondary" onclick="editOutgoing(${outgoingId}); closeModal();">Edit</button>
+                    <button class="btn btn-success" onclick="quickUpdateOutgoingNotes(${outgoingId})">Update Notes</button>
+                    <button class="btn btn-danger" onclick="deleteOutgoing(${outgoingId})">Delete</button>
+                    <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+                </div>
+            `;
+
+            document.getElementById('project-modal').classList.add('active');
+        }
+
+        function editOutgoing(outgoingId) {
+            const outgoing = outgoingSamples.find(s => s.id === outgoingId);
+            if (!outgoing) return;
+
+            document.getElementById('outgoing-modal-title').textContent = 'Edit Outgoing Sample';
+            document.getElementById('outgoing-id').value = outgoing.id;
+            
+            // Populate project dropdown
+            const projectSelect = document.getElementById('outgoing-project');
+            projectSelect.innerHTML = '<option value="">Select Project</option>' + 
+                projects.map(p => `<option value="${p.id}" ${p.id === outgoing.projectId ? 'selected' : ''}>${p.name} - ${p.factory}</option>`).join('');
+            
+            document.getElementById('recipient-name').value = outgoing.recipientName;
+            document.getElementById('recipient-type').value = outgoing.recipientType;
+            document.getElementById('recipient-email').value = outgoing.recipientEmail || '';
+            document.getElementById('outgoing-status').value = outgoing.status;
+            document.getElementById('quantity-sent').value = outgoing.quantitySent || '';
+            document.getElementById('outgoing-ship-date').value = outgoing.shipDate || '';
+            document.getElementById('outgoing-expected-date').value = outgoing.expectedDate || '';
+            document.getElementById('outgoing-delivery-date').value = outgoing.deliveryDate || '';
+            document.getElementById('outgoing-tracking').value = outgoing.tracking || '';
+            document.getElementById('outgoing-courier').value = outgoing.courier || '';
+            document.getElementById('shipping-cost').value = outgoing.shippingCost || '';
+            document.getElementById('shipping-address').value = outgoing.shippingAddress || '';
+            document.getElementById('outgoing-notes').value = outgoing.notes || '';
+
+            // Show existing photos
+            const photos = outgoingPhotos[outgoingId] || [];
+            const preview = document.getElementById('outgoing-photos-preview');
+            preview.innerHTML = photos.map(img => `<img src="${img}">`).join('');
+
+            document.getElementById('outgoing-modal').classList.add('active');
+        }
+
+        function markOutgoingDelivered(outgoingId) {
+            const outgoing = outgoingSamples.find(s => s.id === outgoingId);
+            if (!outgoing) return;
+
+            outgoing.status = 'Delivered';
+            outgoing.deliveryDate = new Date().toISOString().split('T')[0];
+            outgoing.updatedAt = new Date().toISOString();
+            saveData();
+            renderOutgoing();
+            alert('Sample marked as delivered!');
+        }
+
+        function markOutgoingApproved(outgoingId) {
+            const outgoing = outgoingSamples.find(s => s.id === outgoingId);
+            if (!outgoing) return;
+
+            outgoing.status = 'Approved';
+            outgoing.updatedAt = new Date().toISOString();
+            saveData();
+            renderOutgoing();
+            alert('Sample marked as approved!');
+        }
+
+        function deleteOutgoing(outgoingId) {
+            if (confirm('Are you sure you want to delete this outgoing sample record?')) {
+                outgoingSamples = outgoingSamples.filter(s => s.id !== outgoingId);
+                delete outgoingPhotos[outgoingId];
+                saveData();
+                closeModal();
+                renderOutgoing();
+                alert('Outgoing sample deleted successfully!');
+            }
+        }
+
+        // Edit Project Functions
+        function editProject(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            document.getElementById('edit-project-id').value = project.id;
+            document.getElementById('edit-project-name').value = project.name;
+            document.getElementById('edit-factory').value = project.factory;
+            document.getElementById('edit-product-type').value = project.productType;
+            document.getElementById('edit-stage').value = project.stage;
+            document.getElementById('edit-due-date').value = project.dueDate;
+            document.getElementById('edit-date-sent').value = project.dateSent || '';
+            document.getElementById('edit-notes').value = project.notes || '';
+
+            // Show existing images
+            const designImgs = designImages[projectId] || [];
+            const sampleImgs = sampleImages[projectId] || [];
+            
+            document.getElementById('edit-design-preview').innerHTML = designImgs.map(img => 
+                `<img src="${img}">`
+            ).join('');
+            
+            document.getElementById('edit-sample-preview').innerHTML = sampleImgs.map(img => 
+                `<img src="${img}">`
+            ).join('');
+
+            document.getElementById('edit-project-modal').classList.add('active');
+        }
+
+        function closeEditProjectModal() {
+            document.getElementById('edit-project-modal').classList.remove('active');
+        }
+
+        function previewEditImages(type) {
+            const input = document.getElementById(`edit-${type}-images`);
+            const preview = document.getElementById(`edit-${type}-preview`);
+            
+            // Keep existing images and add new ones
+            for (let file of input.files) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveProjectEdit(event) {
+            event.preventDefault();
+
+            const projectId = parseInt(document.getElementById('edit-project-id').value);
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            // Update project fields
+            project.name = document.getElementById('edit-project-name').value;
+            project.factory = document.getElementById('edit-factory').value;
+            project.productType = document.getElementById('edit-product-type').value;
+            project.stage = document.getElementById('edit-stage').value;
+            project.dueDate = document.getElementById('edit-due-date').value;
+            project.dateSent = document.getElementById('edit-date-sent').value;
+            project.notes = document.getElementById('edit-notes').value;
+            project.updatedAt = new Date().toISOString();
+
+            // Update images if new ones were added
+            const designInput = document.getElementById('edit-design-images');
+            if (designInput.files.length > 0) {
+                const newDesignImages = [];
+                let filesProcessed = 0;
+
+                for (let file of designInput.files) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        newDesignImages.push(e.target.result);
+                        filesProcessed++;
+                        
+                        if (filesProcessed === designInput.files.length) {
+                            designImages[projectId] = [...(designImages[projectId] || []), ...newDesignImages];
+                            checkSampleImages();
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            } else {
+                checkSampleImages();
+            }
+
+            function checkSampleImages() {
+                const sampleInput = document.getElementById('edit-sample-images');
+                if (sampleInput.files.length > 0) {
+                    const newSampleImages = [];
+                    let filesProcessed = 0;
+
+                    for (let file of sampleInput.files) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            newSampleImages.push(e.target.result);
+                            filesProcessed++;
+                            
+                            if (filesProcessed === sampleInput.files.length) {
+                                sampleImages[projectId] = [...(sampleImages[projectId] || []), ...newSampleImages];
+                                finalizeSave();
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                } else {
+                    finalizeSave();
+                }
+            }
+
+            function finalizeSave() {
+                saveData();
+                closeEditProjectModal();
+                updateDashboard();
+                renderAllProjects();
+                alert('Project updated successfully!');
+            }
+        }
+
+        // Quick Update Functions
+        function quickUpdateDeadline(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            const currentDate = project.dueDate;
+            const newDate = prompt('Enter new due date (YYYY-MM-DD):', currentDate);
+            
+            if (newDate && newDate !== currentDate) {
+                // Validate date format
+                const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+                if (dateRegex.test(newDate)) {
+                    project.dueDate = newDate;
+                    project.updatedAt = new Date().toISOString();
+                    saveData();
+                    closeModal();
+                    updateDashboard();
+                    renderAllProjects();
+                    alert('Deadline updated successfully!');
+                } else {
+                    alert('Invalid date format. Please use YYYY-MM-DD format.');
+                }
+            }
+        }
+
+        function quickUpdateNotes(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            const currentNotes = project.notes || '';
+            const newNotes = prompt('Update project notes/specifications:', currentNotes);
+            
+            if (newNotes !== null && newNotes !== currentNotes) {
+                project.notes = newNotes;
+                project.updatedAt = new Date().toISOString();
+                saveData();
+                closeModal();
+                updateDashboard();
+                renderAllProjects();
+                alert('Notes updated successfully!');
+            }
+        }
+
+        // Quick Update Functions for Samples
+        function quickUpdateSampleNotes(sampleId) {
+            const sample = samples.find(s => s.id === sampleId);
+            if (!sample) return;
+
+            const currentNotes = sample.notes || '';
+            const newNotes = prompt('Update sample review notes/issues:', currentNotes);
+            
+            if (newNotes !== null && newNotes !== currentNotes) {
+                sample.notes = newNotes;
+                sample.updatedAt = new Date().toISOString();
+                saveData();
+                closeModal();
+                renderSamples();
+                alert('Sample notes updated successfully!');
+            }
+        }
+
+        function quickUpdateOutgoingNotes(outgoingId) {
+            const outgoing = outgoingSamples.find(s => s.id === outgoingId);
+            if (!outgoing) return;
+
+            const currentNotes = outgoing.notes || '';
+            const newNotes = prompt('Update purpose/notes:', currentNotes);
+            
+            if (newNotes !== null && newNotes !== currentNotes) {
+                outgoing.notes = newNotes;
+                outgoing.updatedAt = new Date().toISOString();
+                saveData();
+                closeModal();
+                renderOutgoing();
+                alert('Outgoing sample notes updated successfully!');
+            }
+        }
+    </script>
+</body>
+</html>
